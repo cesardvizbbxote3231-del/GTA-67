@@ -1,0 +1,30 @@
+name: Build Victory
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        run: rustup default stable-x86_64-pc-windows-msvc
+
+      - name: Build Victory
+        run: cargo build --release -p victory
+
+      - name: Upload victory.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: victory-windows
+          path: target/release/victory.exe
